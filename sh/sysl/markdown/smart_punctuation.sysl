@@ -44,7 +44,6 @@ impl Extension for SmartPunctuation
         if b[p] == u8('\'') then return Paired(open, right, "\u{2019}", "\u{2018}", "\u{2019}")
 
         Paired(open, right, if right then "\u{201d}" else "\u{201c}", "\u{201c}", "\u{201d}")
-end SmartPunctuation
 
 // The run of hyphens at `at`, as dashes: one hyphen alone is left as it is.
 private dashes(b: []const u8, at: usize) -> InlineMatch

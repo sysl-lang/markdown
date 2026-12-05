@@ -124,7 +124,6 @@ impl Extension for Math
         d.kind(n) match
             Ext(x) -> if x.tag == MATH_BLOCK || x.tag == MATH_PARAGRAPH then Block(without_line_ends(x.data)) else Words(x.data)
             _ -> Unseen
-end Math
 
 // `t` without the line endings at either end.
 private without_line_ends(t: string) -> string

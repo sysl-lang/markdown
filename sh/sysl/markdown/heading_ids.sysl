@@ -107,7 +107,6 @@ impl Extension for HeadingIds
         w.tag("\" class=\"anchor\" aria-hidden=\"true\" href=\"")
         w.href("#" + slug, true)
         w.tag("\"><span aria-hidden=\"true\" class=\"octicon octicon-link\"></span></a>")
-end HeadingIds
 
 /** The text a heading's slug is made from: the text content of the heading GitHub renders, which is
  * its `plain_text` -- a footnote reference its number, a formula its TeX -- except that an emoji

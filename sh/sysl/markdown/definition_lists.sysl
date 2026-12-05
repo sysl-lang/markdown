@@ -133,7 +133,6 @@ impl Extension for DefinitionLists
 
     override plain_text(self, d: Doc, n: NodeId) -> Seen
         if has_tag(d, n, DEFINITION_LIST_NODE) then Unseen else Block("")
-end DefinitionLists
 
 // The column after `c` at column `col`: a tab advances to the next multiple of 4.
 private advance(col: usize, c: u8) -> usize = if c == u8('\t') then col + 4 - col % 4 else col + 1
