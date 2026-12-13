@@ -284,7 +284,7 @@ readme_example()
     assert_eq(plain_text(d, d.root()), "Hello, world\nSee this.")
 
     val code: &Fn(string, string) -> Option[string] = (info, text) ->
-        if info == "sysl" then Some("<pre class=\"sysl\">" + escape_html(text) + "</pre>") else None
+        if info == "sysl" then Some(s"<pre class=\"sysl\">${escape_html(text)}</pre>") else None
 
     val opts = HtmlOptions(true, "\n", Some(code), false, Standard, Standard)
 

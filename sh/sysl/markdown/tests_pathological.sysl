@@ -203,7 +203,7 @@ private colliding(count: usize) -> string
     var i: usize = 0
 
     while found < count
-        val k = "x" + i.to_string()
+        val k = s"x$i"
 
         i += 1
 
@@ -211,7 +211,7 @@ private colliding(count: usize) -> string
             if found == 0 then
                 first = k
             else
-                keys.push("[" + k + "]: /url\n\n[" + first + "]\n\n")
+                keys.push(s"[$k]: /url\n\n[$first]\n\n")
 
             found += 1
 
@@ -220,14 +220,14 @@ end colliding
 
 @test("reference definitions that collide in cmark's hash")
 reference_collisions()
-    assert(linear(colliding, (n) -> repeat(para("[" + first_key() + "]"), n - 1), 25000))
+    assert(linear(colliding, (n) -> repeat(para(s"[${first_key()}]"), n - 1), 25000))
 
 // The first label `colliding` picks.
 private first_key() -> string
     var i: usize = 0
 
     loop
-        val k = "x" + i.to_string()
+        val k = s"x$i"
 
         if bad_hash(k) then return k
 
@@ -237,7 +237,7 @@ private many_refs(n: usize) -> string
     var out = str_builder()
 
     for i in 1..<16 * n
-        out.push("[" + i.to_string() + "]: u\n")
+        out.push(s"[$i]: u\n")
 
     out.push(repeat("[0] ", n))
     out.finish()

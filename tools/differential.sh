@@ -113,8 +113,8 @@ $prelude
 var input = stdin()
 
 read_all_text(&input) match
-    Ok(src) -> prints($render)
-    Err(_) -> eprints(\"md2html: the input is not UTF-8\\n\")" > $prog/main.sysl
+    Ok(src) -> print($render)
+    Err(_) -> eprintln(\"md2html: the input is not UTF-8\")" > $prog/main.sysl
 
 $sysl_bin build --lib $root -o $work/md2html.bin $prog > $work/build.log 2>&1 || {
     print -u2 "differential: building the renderer failed; see $work/build.log"

@@ -2,14 +2,14 @@
 
 CommonMark, plus what GitHub renders, for [sysl](https://sysl.sh). The module is `sh.sysl.markdown`.
 
-**Status: 0.4.4 — CommonMark and GitHub's Markdown complete, plus smart punctuation and definition lists.** Every one of the CommonMark spec's
+**Status: 0.5.4 — CommonMark and GitHub's Markdown complete, plus smart punctuation and definition lists.** Every one of the CommonMark spec's
 652 examples renders exactly, with the GitHub extensions off and on; every extension example of
 GitHub's spec renders exactly; hostile inputs are read in linear time; and differential checks
 against cmark and cmark-gfm agree on their whole corpora but for the cases listed below.
 
 ```hocon
 dependencies {
-  markdown { git = "github.com/sysl-lang/markdown", version = "0.5.3" }
+  markdown { git = "github.com/sysl-lang/markdown", version = "0.5.4" }
 }
 ```
 
@@ -76,10 +76,10 @@ val d = parse("# Hello, *world*\n\nSee <b>this</b>.\n")
 
 print(to_html(d))                                       // <h1>Hello, <em>world</em></h1> <p>See <b>this</b>.</p>
 print(to_html_with(d, HtmlOptions(false, "\n", None, false, Standard, Standard)))  // ... <p>See <!-- raw HTML omitted -->this<!-- raw HTML omitted -->.</p>
-print(plain_text(d, d.root()))                          // Hello, world / See this.
+println(plain_text(d, d.root()))                        // Hello, world / See this.
 
 val code: &Fn(string, string) -> Option[string] = (info, text) ->
-    if info == "sysl" then Some("<pre class=\"sysl\">" + escape_html(text) + "</pre>") else None
+    if info == "sysl" then Some(s"<pre class=\"sysl\">${escape_html(text)}</pre>") else None
 
 val opts = HtmlOptions(true, "\n", Some(code), false, Standard, Standard)
 
