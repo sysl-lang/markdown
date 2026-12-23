@@ -120,6 +120,35 @@ backticks_after_failed_search()
     assert_eq(to_html(parse("```a``b`c`d\n")), "<p>```a``b<code>c</code>d</p>\n")
     assert_eq(to_html(parse("``a`b``c``\n")), "<p><code>a`b</code>c``</p>\n")
 
+// Each expected string is what commonmark.js 0.31.2 and markdown-it write for the input.
+@test("code spans of several run lengths after an unmatched run")
+code_spans_of_several_lengths_after_unmatched()
+    assert_eq(to_html(parse("A ``` b `c` d ``e`` f `g` h")), "<p>A ``` b <code>c</code> d <code>e</code> f <code>g</code> h</p>\n")
+    assert_eq(to_html(parse("```` a `b` ``c`` ```d``` `e` ``f`` ```g``` h")), "<p>```` a <code>b</code> <code>c</code> <code>d</code> <code>e</code> <code>f</code> <code>g</code> h</p>\n")
+    assert_eq(to_html(parse("`` `a` ``` `b` ``` `c`")), "<p>`` <code>a</code> <code>`b`</code> <code>c</code></p>\n")
+    assert_eq(to_html(parse("``` a `` b ` c `` d ` e ``` f ` g ` h")), "<p><code>a `` b ` c `` d ` e</code> f <code>g</code> h</p>\n")
+
+@test("an opener with no closer left is text, after spans that closed")
+last_opener_unmatched()
+    assert_eq(to_html(parse("`` a `b` `c` `d` ` e")), "<p>`` a <code>b</code> <code>c</code> <code>d</code> ` e</p>\n")
+    assert_eq(to_html(parse("`` `a` ` b")), "<p>`` <code>a</code> ` b</p>\n")
+    assert_eq(to_html(parse("`` `a` \\`b` `c`")), "<p>`` <code>a</code> `b<code> </code>c`</p>\n")
+
+@test("an unmatched run inside a link, an image or emphasis, with code spans in it and after it")
+unmatched_run_inside_inlines()
+    assert_eq(to_html(parse("[x `` y `c` z](u) `d` `e`")), "<p><a href=\"u\">x `` y <code>c</code> z</a> <code>d</code> <code>e</code></p>\n")
+    assert_eq(to_html(parse("![x `` `a`](u) `b`")), "<p><img src=\"u\" alt=\"x `` a\" /> <code>b</code></p>\n")
+    assert_eq(to_html(parse("*x `` y `c` z* `d` **`e`**")), "<p><em>x `` y <code>c</code> z</em> <code>d</code> <strong><code>e</code></strong></p>\n")
+
+@test("code spans after an unmatched run on an earlier line, and in a quote and an item")
+unmatched_run_across_lines()
+    assert_eq(to_html(parse("`` a `b\nc` d `e`\nf `g`")), "<p>`` a <code>b c</code> d <code>e</code>\nf <code>g</code></p>\n")
+    assert_eq(to_html(parse("> `` `a` `b`\n\n- `` `a` `b`")), "<blockquote>\n<p>`` <code>a</code> <code>b</code></p>\n</blockquote>\n<ul>\n<li>`` <code>a</code> <code>b</code></li>\n</ul>\n")
+
+@test("a paragraph starts clean of the runs in the one before it")
+unmatched_run_then_paragraph()
+    assert_eq(to_html(parse("x `` `a` `b`\n\ny ``c`` `d` `e`")), "<p>x `` <code>a</code> <code>b</code></p>\n<p>y <code>c</code> <code>d</code> <code>e</code></p>\n")
+
 // ----- info strings -----
 
 @test("a fence's info string has its escapes and references decoded")

@@ -39,3 +39,10 @@ apostrophe_in_a_destination()
 @test("a footnote reference across a line break keeps its text")
 footnote_reference_across_a_line()
     assert_eq(gfm_of("a[^1\nb]\n\n[^1]: Note.\n"), "<p>a[^1\nb]</p>\n")
+
+// Spec 6.1: an unmatched run of backticks is text and says nothing about later runs. cmark-gfm, as
+// cmark does, loses code spans after one. Each table cell is scanned on its own, so a run in one cell
+// neither closes nor hides a run in the next.
+@test("in a table cell, code spans after an unmatched run of backticks are code spans")
+code_spans_after_unmatched_run_in_a_cell()
+    assert_eq(gfm_of("| x `` y `c` `d` | `e` |\n|---|---|\n| `` `a` `b` | `c` `` `d` |\n"), "<table>\n<thead>\n<tr>\n<th>x `` y <code>c</code> <code>d</code></th>\n<th><code>e</code></th>\n</tr>\n</thead>\n<tbody>\n<tr>\n<td>`` <code>a</code> <code>b</code></td>\n<td><code>c</code> `` <code>d</code></td>\n</tr>\n</tbody>\n</table>\n")

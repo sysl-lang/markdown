@@ -494,6 +494,7 @@ sha256  aaa16d0e50464dfd03628acb4eaa4db462efb3ae523d7419ba15787add74d3ed
 | `[x [a](b) [c] ](d)` | a link inside a link | §6.3, examples 518 and 519: links never contain links |
 | `<script/>` alone on a line | an HTML block | §4.6, start condition 7 excludes open tags named `pre`, `script`, `style` and `textarea` |
 | a tab before a line ending | removed | §6.8: *spaces* at the end of a line are removed |
+| code spans after an unmatched run of backticks: ``` A `` b `c` d `e` f ``` | the last, `` `e` ``, is text: a search that reached the end recorded where each run last lies, and a later search overwrites that with an earlier place | §6.1: a code span begins with a backtick string and ends with one of equal length, so `` `e` `` is one, as commonmark.js and markdown-it read it |
 
 **Where cmark-gfm and this package disagree with the extensions on**, each is pinned in
 `tests_gfm_deviations.sysl`:
@@ -502,6 +503,7 @@ sha256  aaa16d0e50464dfd03628acb4eaa4db462efb3ae523d7419ba15787add74d3ed
 |---|---|---|
 | a link reference definition in the lines above a table's header | left as paragraph text, and never defined | a definition (CommonMark §4.7) |
 | `\|` in the lines above a table's header | its backslash removed, inside a code span too | CommonMark's escape, which a code span does not read |
+| code spans after an unmatched run of backticks, in a table cell as elsewhere | the last of them is text (cmark does the same) | a code span (CommonMark §6.1) |
 | a `'` in a link's destination | written `&#x27;` (cmark does the same) | written `'`, as commonmark.js writes it |
 
 ## License

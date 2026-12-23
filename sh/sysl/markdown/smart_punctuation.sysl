@@ -6,14 +6,14 @@ import sysl.text.str_builder
 // ellipsis, as cmark's `--smart` makes them.
 //
 // **The rules are cmark's.** A `"` or `'` is a delimiter, flanking as emphasis reckons it: it may
-// open where it is left-flanking, not right-flanking, and not just after a `]` or `)`, and may close
-// where it is right-flanking. Quotes pair as emphasis does, in the same pass, and a pair turns the
-// two into `“…”` or `‘…’` without making a node -- so a quotation and emphasis may overlap, as the
-// text does. One that never pairs is `’` for `'`, which is what an apostrophe is, and `”` or `“`
-// for `"`, by whether it could close. A run of two or more hyphens is all em dashes where its length
-// is a multiple of three, else all en dashes where it is even, else em dashes followed by one en
-// dash or two; `...` is `…`. Code spans, autolinks, raw HTML and backslash escapes are read before
-// this sees a byte, so none of them changes.
+// open where it is left-flanking, not just after a `]` or `)`, and either not right-flanking or
+// just after a `(` or `[`; it may close where it is right-flanking. Quotes pair as emphasis does,
+// in the same pass, and a pair turns the two into `“…”` or `‘…’` without making a node -- so a
+// quotation and emphasis may overlap, as the text does. One that never pairs is `’` for `'`, which
+// is what an apostrophe is, and `”` or `“` for `"`, by whether it could close. A run of two or more
+// hyphens is all em dashes where its length is a multiple of three, else all en dashes where it is
+// even, else em dashes followed by one en dash or two; `...` is `…`. Code spans, autolinks, raw
+// HTML and backslash escapes are read before this sees a byte, so none of them changes.
 
 /** The smart-punctuation extension, for a `Registry`. It is not in the `gfm()` preset: GitHub
  * renders straight quotes as they are written.
@@ -39,7 +39,8 @@ impl Extension for SmartPunctuation
 
         val (left, right) = flanking(b, p, p + 1)
         val before = if p > 0 then b[p - 1] else u8('\n')
-        val open = left && !right && before != u8(']') && before != u8(')')
+        val after_opener = before == u8('(') || before == u8('[')
+        val open = left && (!right || after_opener) && before != u8(']') && before != u8(')')
 
         if b[p] == u8('\'') then return Paired(open, right, "\u{2019}", "\u{2018}", "\u{2019}")
 

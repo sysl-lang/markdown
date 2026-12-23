@@ -419,8 +419,11 @@ private struct Scan
     end code_span
 
     // Where the first run of exactly `n` backticks at or after `from` begins. Every run passed on the
-    // way is recorded, and once a search has reached the end of the leaf the record answers a later
-    // one without scanning: no run of `n` begins after `from` unless the last one does.
+    // way is recorded until a search has reached the end of the leaf. From then on the record holds
+    // where the last run of each length begins and does not change, and it refuses a search without
+    // scanning: a run of `n` begins at or after `from` only if the last one does. A search it lets
+    // through ends at a closer, and the scan of the leaf goes on after that closer, so the searches
+    // together pass over the leaf a constant number of times.
     closing_ticks(*self, from: usize, n: usize) -> Option[usize]
         if self.ticks_to_end then
             self.ticks.get(n) match
@@ -437,7 +440,7 @@ private struct Scan
 
                 while k < self.b.len && self.b[k] == u8('`') do k += 1
 
-                self.ticks.put(k - s, s)
+                if !self.ticks_to_end then self.ticks.put(k - s, s)
 
                 if k - s == n then return Some(s)
 

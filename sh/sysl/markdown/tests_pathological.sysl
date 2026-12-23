@@ -301,6 +301,27 @@ private blank_code_out(n: usize) -> string = repeat("<ul>\n<li>\n", n) + "<pre><
 blank_lines_in_nested_code()
     assert(linear(blank_code, blank_code_out, 10000))
 
+// A run of every length from two to `n`, none of them closed, with a code span reading `body` after
+// each: the openers that fail and the spans that close take turns on one record of the runs.
+private runs_and_spans(n: usize, body: string) -> string
+    var out = str_builder()
+
+    for x in 2..<n
+        out.push("e")
+        out.push(repeat("`", x))
+        out.push("e")
+        out.push(body)
+
+    out.finish()
+
+@test("unclosed backtick runs of every length, with a code span after each")
+unclosed_runs_between_spans()
+    assert(growth((n) -> runs_and_spans(n, "`a`"), (n) -> para(runs_and_spans(n, "<code>a</code>")), 791, 2500) < 40)
+
+@test("many code spans after one unclosed backtick run")
+spans_after_unclosed_run()
+    assert(linear((n) -> "``" + repeat("e`a`", n), (n) -> para("``" + repeat("e<code>a</code>", n)), 100000))
+
 @test("a definition used within the budget always links")
 reference_expansion_small()
     assert_eq(to_html(parse("[a]: /u \"t\"\n\n[a] [a]")), para("<a href=\"/u\" title=\"t\">a</a> <a href=\"/u\" title=\"t\">a</a>"))

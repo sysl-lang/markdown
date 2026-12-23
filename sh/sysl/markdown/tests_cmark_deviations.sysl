@@ -48,3 +48,11 @@ title_with_text_after()
 tab_before_line_ending()
     assert_eq(html("a\t\nb\n"), "<p>a\t\nb</p>\n")
     assert_eq(html("a \t\nb\n"), "<p>a \t\nb</p>\n")
+
+// Spec 6.1: a backtick string is a run neither preceded nor followed by a backtick, and a code span
+// begins with one and ends with one of equal length. An unmatched run is literal backticks and says
+// nothing about the runs after it. cmark's record of where runs lie is overwritten with earlier
+// places once a search has reached the end, so after an unmatched run it loses later spans.
+@test("an unmatched run of backticks leaves every later code span a code span")
+code_spans_after_unmatched_run()
+    assert_eq(html("A `` b `c` d `e` f"), "<p>A `` b <code>c</code> d <code>e</code> f</p>\n")
