@@ -24,7 +24,7 @@ package {
 }
 
 dependencies {
-  parsing { git = "github.com/sysl-lang/parsing", version = "0.15.6" }
+  parsing { git = "github.com/sysl-lang/parsing", version = "0.15.7" }
 }
 
 // **`heap = true`** because a document's size is not known until it has been read: the arena is a
